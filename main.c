@@ -8,7 +8,7 @@
 uint8_t motorSpeed = 0;
 
 //Map input ADC value (0, 1023) to PWM value (0, 255) with linear mapping formula
-uint8_t map(uint16_t inputSpeed) {
+uint8_t map_adc_pwm(uint16_t inputSpeed) {
 	//Map ADC input to PWM output
 	return(inputSpeed * ADC_PWM_RATIO);
 }
@@ -41,7 +41,7 @@ int main(void) {
 		uint16_t inputSpeed = (highval << 8) | lowval;
 
 		//Map new bright from ADC range to PWM range
-		motorSpeed = map(inputSpeed);
+		motorSpeed = map_adc_pwm(inputSpeed);
 
 		//Set PWM output to the new value
 		OCR0A = motorSpeed;
